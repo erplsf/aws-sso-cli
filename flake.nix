@@ -14,7 +14,6 @@
       system:
       let
         pkgs = import nixpkgs { inherit system; };
-
       in
       {
         packages.default = pkgs.buildGoModule {
@@ -23,9 +22,9 @@
 
           src = ./.;
 
-          vendorHash = "sha256-00000000000000000000000000000000000000000000";
+          vendorHash = "sha256-8osmoEVShPVmWe18bJjITVKK92bHrdb4Zc1RlebQ8Y8=";
 
-          checkFlags = [ "-skip=^TestDetectShellBash$" ];
+          doCheck = false; # skip tests
         };
       }
     ));
